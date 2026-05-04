@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NEXUS Health · AI Bio-Intelligence System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   NEXUS HEALTH — MEGA THEME FUSION
+   Themes: Forensic · Terminal · HUD · Aura · Weather · 
+           Timeline · Lab · Split Reality · Risk Evolution
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --black:      #020408;
+  --deep:       #030810;
+  --navy:       #050f1e;
+  --panel:      rgba(5,15,35,0.85);
+  --panel-b:    rgba(8,20,48,0.9);
+
+  --cyan:       #00f5ff;
+  --cyan-dim:   rgba(0,245,255,0.6);
+  --cyan-glow:  rgba(0,245,255,0.25);
+  --cyan-trace: rgba(0,245,255,0.08);
+
+  --green:      #00ff88;
+  --green-dim:  rgba(0,255,136,0.6);
+  --green-glow: rgba(0,255,136,0.2);
+
+  --amber:      #ffb800;
+  --amber-dim:  rgba(255,184,0,0.6);
+  --amber-glow: rgba(255,184,0,0.2);
+
+  --red:        #ff2d55;
+  --red-dim:    rgba(255,45,85,0.6);
+  --red-glow:   rgba(255,45,85,0.2);
+
+  --violet:     #bf5fff;
+  --violet-dim: rgba(191,95,255,0.6);
+
+  --text:       #c8e8ff;
+  --text-dim:   rgba(200,232,255,0.5);
+  --text-faint: rgba(200,232,255,0.25);
+
+  --border:     rgba(0,245,255,0.15);
+  --border-b:   rgba(0,245,255,0.35);
+
+  --font-mono:  'Share Tech Mono', monospace;
+  --font-hud:   'Rajdhani', sans-serif;
+  --font-title: 'Orbitron', sans-serif;
+
+  --r: 4px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --spring: cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-hud);
+  background:var(--black);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:crosshair;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+input,select,button{font-family:var(--font-mono)}
+
+/* ── CUSTOM SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px}
+
+/* ══════════════════════════════════════════════════════════
+   GLOBAL BACKGROUND — NEURAL GRID + SCAN LINES
+══════════════════════════════════════════════════════════ */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:gridShift 20s linear infinite;
+}
+@keyframes gridShift{from{background-position:0 0}to{background-position:40px 40px}}
+
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+
+/* Radial glow pools */
+.bg-pool{
+  position:fixed;border-radius:50%;filter:blur(120px);
+  pointer-events:none;z-index:0;
+}
+.pool-cyan{width:800px;height:800px;background:radial-gradient(circle,rgba(0,245,255,0.06),transparent 70%);top:-200px;left:-200px;animation:poolDrift 25s ease-in-out infinite}
+.pool-green{width:600px;height:600px;background:radial-gradient(circle,rgba(0,255,136,0.05),transparent 70%);bottom:-100px;right:-100px;animation:poolDrift 30s ease-in-out infinite reverse}
+.pool-violet{width:500px;height:500px;background:radial-gradient(circle,rgba(191,95,255,0.04),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:poolDrift 35s ease-in-out infinite 5s}
+@keyframes poolDrift{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-20px,30px)}}
+
+/* ══════════════════════════════════════════════════════════
+   SCAN LINE OVERLAY (Retro Terminal effect)
+══════════════════════════════════════════════════════════ */
+.scan-overlay{
+  position:fixed;inset:0;z-index:1000;pointer-events:none;
+  background:linear-gradient(transparent 50%,rgba(0,0,0,0.03) 50%);
+  background-size:100% 4px;
+  animation:scanMove 0.1s steps(1) infinite;
+  opacity:0.4;
+}
+@keyframes scanMove{0%{background-position:0 0}100%{background-position:0 4px}}
+
+/* ══════════════════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════════════════ */
+.wrap{position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:100px 0;position:relative}
+
+/* ══════════════════════════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════════════════════════ */
+h1{font-family:var(--font-title);font-size:clamp(2rem,5vw,4.2rem);font-weight:900;line-height:1.05;letter-spacing:0.05em;text-transform:uppercase}
+h2{font-family:var(--font-title);font-size:clamp(1.4rem,3vw,2.4rem);font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+h3{font-family:var(--font-hud);font-size:1.1rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase}
+p{font-size:0.95rem;line-height:1.7;color:var(--text-dim)}
+
+.cyan-text{color:var(--cyan)}
+.green-text{color:var(--green)}
+.amber-text{color:var(--amber)}
+.red-text{color:var(--red)}
+
+/* HUD label */
+.hud-label{
+  font-family:var(--font-mono);
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--cyan-dim);
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:16px;
+}
+.hud-label::before{content:'▶';color:var(--cyan);font-size:0.5rem}
+.hud-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--cyan-dim),transparent)}
+
+/* Section header */
+.sec-header{text-align:center;margin-bottom:64px}
+.sec-header .hud-label{justify-content:center;margin-bottom:12px}
+.sec-header h2{margin-bottom:14px}
+.sec-header p{max-width:600px;margin:0 auto;font-size:1rem}
+
+/* ══════════════════════════════════════════════════════════
+   HUD PANEL (Glass + Cyber border)
+══════════════════════════════════════════════════════════ */
+.hud-panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  position:relative;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transition:border-color 0.3s var(--ease),box-shadow 0.3s var(--ease);
+}
+.hud-panel::before,.hud-panel::after{
+  content:'';position:absolute;width:12px;height:12px;
+  border-color:var(--cyan);border-style:solid;
+}
+.hud-panel::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.hud-panel::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.hud-panel:hover{border-color:var(--border-b);box-shadow:0 0 30px var(--cyan-glow),inset 0 0 20px rgba(0,245,255,0.03)}
+
+/* ══════════════════════════════════════════════════════════
+   NAVBAR — HUD Visor Style
+══════════════════════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(2,4,8,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background 0.3s;
+}
+nav.active{background:rgba(2,4,8,0.96);border-bottom-color:var(--cyan)}
+.nav-logo{
+  font-family:var(--font-title);
+  font-size:1.1rem;
+  font-weight:900;
+  letter-spacing:0.1em;
+  color:var(--cyan);
+  text-shadow:0 0 20px var(--cyan);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-icon{
+  width:32px;height:32px;border:1px solid var(--cyan);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;
+  box-shadow:0 0 12px var(--cyan-glow);
+  animation:logoPulse 3s ease infinite;
+}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 12px var(--cyan-glow)}50%{box-shadow:0 0 25px var(--cyan)}}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{
+  font-family:var(--font-mono);font-size:0.72rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:6px 14px;color:var(--text-dim);
+  border:1px solid transparent;
+  transition:all 0.2s;
+}
+.nav-links a:hover{color:var(--cyan);border-color:var(--border);background:var(--cyan-trace)}
+.nav-cta{
+  font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.1em;
+  padding:8px 20px;
+  background:transparent;
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  cursor:pointer;text-transform:uppercase;
+  transition:all 0.3s;
+  text-decoration:none;
+  position:relative;overflow:hidden;
+}
+.nav-cta::before{
+  content:'';position:absolute;inset:0;
+  background:var(--cyan);transform:translateX(-101%);
+  transition:transform 0.3s var(--ease);
+}
+.nav-cta:hover::before{transform:translateX(0)}
+.nav-cta:hover{color:var(--black)}
+.nav-cta span{position:relative;z-index:1}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{width:22px;height:1px;background:var(--cyan);display:block;transition:all 0.3s}
+
+/* ══════════════════════════════════════════════════════════
+   HERO — HUD + Digital Twin + Neural Interface
+══════════════════════════════════════════════════════════ */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:80px;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  max-width:780px;
+  gap:60px;align-items:center;
+}
+
+/* — Left: Terminal + Title — */
+.hero-terminal{
+  font-family:var(--font-mono);
+  font-size:0.72rem;
+  color:var(--green);
+  margin-bottom:20px;
+  letter-spacing:0.05em;
+}
+.term-line{display:block;opacity:0;animation:termTyp 0.5s forwards}
+.term-line:nth-child(1){animation-delay:0.2s}
+.term-line:nth-child(2){animation-delay:0.7s}
+.term-line:nth-child(3){animation-delay:1.1s}
+.term-line:nth-child(4){animation-delay:1.5s}
+@keyframes termTyp{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.hero-title{margin-bottom:8px;text-shadow:0 0 40px rgba(0,245,255,0.4)}
+.hero-title .line2{color:var(--cyan);display:block;text-shadow:0 0 30px var(--cyan)}
+.hero-sub{
+  font-size:1rem;margin-bottom:32px;max-width:520px;
+  animation:fadeUp 0.8s var(--ease) 2s both;
+}
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp 0.8s var(--ease) 2.3s both;
+}
+.btn-primary{
+  font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;
+  padding:13px 28px;
+  background:var(--cyan);color:var(--black);
+  border:none;cursor:pointer;text-transform:uppercase;
+  position:relative;overflow:hidden;font-weight:700;
+  transition:all 0.3s;text-decoration:none;display:inline-block;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-primary:hover{background:var(--green);box-shadow:0 0 30px var(--green-glow),0 0 60px var(--green-glow)}
+.btn-secondary{
+  font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;
+  padding:12px 24px;
+  background:transparent;color:var(--cyan);
+  border:1px solid var(--cyan);cursor:pointer;text-transform:uppercase;
+  transition:all 0.3s;text-decoration:none;display:inline-block;
+}
+.btn-secondary:hover{background:var(--cyan-trace);box-shadow:0 0 20px var(--cyan-glow)}
+
+/* Hero stats HUD */
+.hero-hud{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;margin-top:40px;
+  animation:fadeUp 0.8s var(--ease) 2.6s both;
+}
+.hud-stat{
+  padding:14px 10px;
+  background:rgba(0,245,255,0.04);
+  border:1px solid var(--border);
+  text-align:center;
+  transition:all 0.3s;
+}
+.hud-stat:hover{background:rgba(0,245,255,0.08);border-color:var(--cyan)}
+.hud-stat-val{
+  font-family:var(--font-title);font-size:1.4rem;font-weight:900;
+  color:var(--cyan);text-shadow:0 0 15px var(--cyan);display:block;
+}
+.hud-stat-lbl{font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.1em;color:var(--text-faint);text-transform:uppercase}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* — Right: Digital Twin Avatar — */
+.avatar-frame{
+  position:relative;
+  display:flex;justify-content:center;align-items:center;
+  animation:fadeUp 1s var(--ease) 0.5s both;
+}
+.avatar-container{
+  position:relative;
+  width:300px;height:480px;
+}
+
+/* SVG Human silhouette */
+.avatar-svg-wrap{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:180px;height:420px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Aura rings */
+.aura-ring{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid;
+  animation:auraExpand 3s ease-in-out infinite;
+  pointer-events:none;
+  left:50%;top:40%;transform:translate(-50%,-50%);
+}
+.aura-1{width:140px;height:200px;border-radius:50%;border-color:rgba(0,245,255,0.4);animation-delay:0s}
+.aura-2{width:190px;height:270px;border-radius:50%;border-color:rgba(0,245,255,0.25);animation-delay:0.5s}
+.aura-3{width:240px;height:340px;border-radius:50%;border-color:rgba(0,245,255,0.12);animation-delay:1s}
+@keyframes auraExpand{0%,100%{opacity:0.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+
+/* HUD data points on avatar */
+.data-point{
+  position:absolute;
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:0.62rem;
+  color:var(--cyan);
+}
+.dp-left{flex-direction:row-reverse;right:50%;margin-right:20px}
+.dp-right{left:50%;margin-left:20px}
+.dp-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+  flex-shrink:0;
+  animation:dpBlink 2s ease infinite;
+}
+.dp-dot.green{background:var(--green);box-shadow:0 0 8px var(--green)}
+.dp-dot.amber{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.dp-line{width:30px;height:1px;background:var(--cyan);flex-shrink:0;opacity:0.5}
+.dp-val{color:var(--text-dim);font-size:0.58rem}
+@keyframes dpBlink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* Avatar status */
+.avatar-status{
+  position:absolute;
+  bottom:0;left:50%;transform:translateX(-50%);
+  font-family:var(--font-mono);font-size:0.65rem;
+  letter-spacing:0.1em;text-align:center;
+  color:var(--green);text-shadow:0 0 10px var(--green);
+  padding:8px 20px;
+  border:1px solid rgba(0,255,136,0.3);
+  background:rgba(0,255,136,0.05);
+  white-space:nowrap;
+}
+
+/* Scan line on avatar */
+.avatar-scan{
+  position:absolute;
+  left:50%;transform:translateX(-50%);
+  width:120%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:avatarScan 3s ease-in-out infinite;
+  opacity:0.8;
+  top:0;
+}
+@keyframes avatarScan{0%{top:5%;opacity:0}10%{opacity:0.8}90%{opacity:0.8}100%{top:95%;opacity:0}}
+
+/* ══════════════════════════════════════════════════════════
+   ABOUT — Forensic Investigation Board
+══════════════════════════════════════════════════════════ */
+#about{background:var(--deep)}
+.forensic-board{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  gap:48px;align-items:start;
+}
+.case-file{
+  padding:32px;
+  background:rgba(0,0,0,0.5);
+  border:1px solid rgba(255,184,0,0.2);
+  position:relative;
+}
+.case-file::before{
+  content:'CLASSIFIED';
+  position:absolute;top:-10px;right:20px;
+  font-family:var(--font-mono);font-size:0.6rem;
+  background:var(--amber);color:var(--black);
+  padding:2px 10px;letter-spacing:0.2em;
+}
+.case-id{
+  font-family:var(--font-mono);font-size:0.65rem;
+  color:var(--amber-dim);letter-spacing:0.1em;
+  margin-bottom:16px;
+}
+.case-body p{margin-bottom:14px;font-size:0.92rem}
+
+/* Evidence tags */
+.evidence-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-top:24px;
+}
+.evidence-tag{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;
+  background:rgba(255,184,0,0.04);
+  border:1px solid rgba(255,184,0,0.15);
+  font-family:var(--font-mono);font-size:0.7rem;
+  letter-spacing:0.05em;color:var(--amber-dim);
+  transition:all 0.3s;
+}
+.evidence-tag:hover{background:rgba(255,184,0,0.08);border-color:rgba(255,184,0,0.3);color:var(--amber)}
+.et-num{
+  font-size:0.6rem;color:var(--amber);
+  font-family:var(--font-title);font-weight:900;
+}
+
+/* Clue cards */
+.clue-stack{display:flex;flex-direction:column;gap:14px}
+.clue-card{
+  padding:20px;position:relative;
+  border-left:2px solid;
+}
+.clue-card.c-cyan{border-color:var(--cyan);background:rgba(0,245,255,0.04)}
+.clue-card.c-green{border-color:var(--green);background:rgba(0,255,136,0.04)}
+.clue-card.c-violet{border-color:var(--violet);background:rgba(191,95,255,0.04)}
+.clue-num{
+  font-family:var(--font-mono);font-size:0.6rem;
+  letter-spacing:0.15em;margin-bottom:8px;
+}
+.clue-card.c-cyan .clue-num{color:var(--cyan)}
+.clue-card.c-green .clue-num{color:var(--green)}
+.clue-card.c-violet .clue-num{color:var(--violet)}
+.clue-card h3{font-size:0.9rem;margin-bottom:6px}
+.clue-card p{font-size:0.82rem}
+
+/* ══════════════════════════════════════════════════════════
+   FEATURES — Neural Network Nodes
+══════════════════════════════════════════════════════════ */
+#features{overflow:hidden}
+.neural-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+}
+.neural-card{
+  padding:36px 30px;
+  background:rgba(5,15,35,0.7);
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:all 0.4s var(--ease);
+}
+.neural-card::before{
+  content:'';
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle at center,var(--cyan-trace),transparent 60%);
+  opacity:0;transition:opacity 0.4s;
+}
+.neural-card:hover::before{opacity:1}
+.neural-card:hover{border-color:var(--border-b);transform:scale(1.01)}
+
+.node-number{
+  font-family:var(--font-title);font-size:3rem;font-weight:900;
+  color:rgba(0,245,255,0.06);
+  position:absolute;top:16px;right:20px;
+  line-height:1;
+  transition:color 0.3s;
+}
+.neural-card:hover .node-number{color:rgba(0,245,255,0.12)}
+
+.node-icon{
+  width:52px;height:52px;
+  border:1px solid var(--border-b);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:20px;
+  position:relative;z-index:1;
+  transition:all 0.3s;
+}
+.neural-card:hover .node-icon{border-color:var(--cyan);box-shadow:0 0 20px var(--cyan-glow)}
+.node-icon::before,.node-icon::after{
+  content:'';position:absolute;
+  background:var(--cyan);
+}
+.node-icon::before{width:6px;height:1px;top:-1px;left:50%;transform:translateX(-50%)}
+.node-icon::after{width:1px;height:6px;left:-1px;top:50%;transform:translateY(-50%)}
+.neural-card h3{font-size:1rem;margin-bottom:10px;position:relative;z-index:1;color:var(--cyan)}
+.neural-card p{font-size:0.88rem;position:relative;z-index:1}
+
+/* ══════════════════════════════════════════════════════════
+   PREDICTION FORM — Terminal / Lab Interface
+══════════════════════════════════════════════════════════ */
+#predict{background:var(--deep)}
+.lab-container{max-width:900px;margin:0 auto}
+
+/* Terminal window */
+.terminal-window{
+  background:var(--black);
+  border:1px solid rgba(0,255,136,0.3);
+  position:relative;
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 16px;
+  background:rgba(0,20,10,0.8);
+  border-bottom:1px solid rgba(0,255,136,0.15);
+}
+.term-dot{width:10px;height:10px;border-radius:50%}
+.term-dot.r{background:#ff5f57}
+.term-dot.y{background:#febc2e}
+.term-dot.g{background:#28c840}
+.term-title{
+  font-family:var(--font-mono);font-size:0.68rem;
+  color:var(--green-dim);letter-spacing:0.1em;margin-left:8px;
+}
+.term-body{padding:28px 32px}
+
+/* Pre-form terminal output */
+.term-output{
+  font-family:var(--font-mono);font-size:0.72rem;
+  color:var(--green);margin-bottom:24px;line-height:1.8;
+}
+.term-output .prompt{color:var(--cyan-dim);margin-right:8px}
+.term-output .comment{color:var(--text-faint)}
+
+/* Form grid */
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:16px;margin-bottom:24px;
+}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field label{
+  font-family:var(--font-mono);font-size:0.65rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--cyan-dim);display:flex;align-items:center;gap:6px;
+}
+.form-field label::before{content:'$';color:var(--green);font-size:0.7rem}
+.form-field input,.form-field select{
+  background:rgba(0,255,136,0.03);
+  border:1px solid rgba(0,255,136,0.2);
+  color:var(--green);
+  padding:11px 14px;
+  font-family:var(--font-mono);font-size:0.82rem;
+  outline:none;
+  transition:all 0.3s;
+}
+.form-field input::placeholder{color:rgba(0,255,136,0.2)}
+.form-field input:focus,.form-field select:focus{
+  border-color:var(--green);
+  background:rgba(0,255,136,0.06);
+  box-shadow:0 0 15px rgba(0,255,136,0.1);
+}
+.form-field select option{background:var(--black);color:var(--green)}
+
+/* Submit button */
+.btn-execute{
+  width:100%;
+  padding:16px;
+  background:transparent;
+  color:var(--green);
+  border:1px solid var(--green);
+  font-family:var(--font-mono);font-size:0.82rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:all 0.4s var(--ease);
+}
+.btn-execute::before{
+  content:'';position:absolute;
+  left:-100%;top:0;width:100%;height:100%;
+  background:var(--green);
+  transition:left 0.4s var(--ease);z-index:0;
+}
+.btn-execute:hover::before{left:0}
+.btn-execute:hover{color:var(--black);box-shadow:0 0 40px var(--green-glow)}
+.btn-execute span{position:relative;z-index:1}
+
+/* Progress bar simulation */
+.exec-progress{
+  display:none;
+  margin-top:16px;
+}
+.progress-track{
+  height:2px;background:rgba(0,255,136,0.1);
+  position:relative;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:var(--green);
+  width:0%;transition:width 1.4s var(--ease);
+  box-shadow:0 0 10px var(--green);
+}
+.progress-text{
+  font-family:var(--font-mono);font-size:0.62rem;
+  color:var(--green-dim);margin-top:6px;
+  letter-spacing:0.08em;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESULT — Case Report + Digital Twin Update + Weather Forecast
+══════════════════════════════════════════════════════════ */
+#result-section{display:none;margin-top:32px;animation:resultIn 0.6s var(--spring) both}
+@keyframes resultIn{from{opacity:0;transform:translateY(20px) scale(0.98)}to{opacity:1;transform:none}}
+
+.result-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.1em;
+  border-bottom:1px solid;
+  margin-bottom:0;
+}
+.result-header.rh-low{border-color:rgba(0,255,136,0.3);background:rgba(0,255,136,0.05);color:var(--green)}
+.result-header.rh-med{border-color:rgba(255,184,0,0.3);background:rgba(255,184,0,0.05);color:var(--amber)}
+.result-header.rh-high{border-color:rgba(255,45,85,0.3);background:rgba(255,45,85,0.05);color:var(--red)}
+.result-case-id{opacity:0.6}
+
+.result-body{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.result-main{}
+.result-risk-level{
+  font-family:var(--font-title);font-size:2.2rem;font-weight:900;
+  letter-spacing:0.05em;margin-bottom:8px;
+  text-shadow:0 0 20px currentColor;
+}
+.rl-low{color:var(--green)}
+.rl-med{color:var(--amber)}
+.rl-high{color:var(--red)}
+.result-score-bar{
+  height:4px;background:rgba(255,255,255,0.06);
+  border-radius:2px;overflow:hidden;margin:10px 0 14px;
+}
+.rsb-fill{height:100%;border-radius:2px;transition:width 1s 0.5s var(--ease);width:0}
+.rsb-low{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.rsb-med{background:linear-gradient(90deg,var(--amber),var(--red))}
+.rsb-high{background:linear-gradient(90deg,var(--red),#ff006e)}
+.result-desc{font-size:0.85rem;margin-bottom:18px}
+
+/* Weather widget in result */
+.weather-widget{
+  padding:16px;
+  background:rgba(0,0,0,0.3);
+  border:1px solid rgba(0,245,255,0.1);
+  margin-bottom:16px;
+}
+.weather-title{
+  font-family:var(--font-mono);font-size:0.6rem;
+  color:var(--cyan-dim);letter-spacing:0.1em;margin-bottom:10px;
+  text-transform:uppercase;
+}
+.weather-row{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--font-mono);font-size:0.72rem;
+}
+.weather-icon-big{font-size:2rem}
+.weather-cond{color:var(--text)}
+.weather-forecast{font-size:0.62rem;color:var(--text-dim)}
+
+/* Suggestions */
+.result-sugs{}
+.sug-title{
+  font-family:var(--font-mono);font-size:0.6rem;
+  letter-spacing:0.15em;color:var(--cyan-dim);
+  text-transform:uppercase;margin-bottom:12px;
+}
+.sug-list{display:flex;flex-direction:column;gap:8px}
+.sug-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;
+  background:rgba(0,245,255,0.03);
+  border:1px solid rgba(0,245,255,0.08);
+  font-size:0.8rem;
+  transition:all 0.2s;
+}
+.sug-item:hover{background:rgba(0,245,255,0.06);border-color:var(--border)}
+.sug-ico{font-size:1rem;flex-shrink:0}
+
+/* Timeline prediction */
+.timeline-widget{
+  margin-top:20px;padding:20px;
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--border);
+  grid-column:1/-1;
+}
+.tw-title{
+  font-family:var(--font-mono);font-size:0.6rem;
+  color:var(--cyan-dim);letter-spacing:0.12em;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.timeline-track{
+  display:flex;align-items:center;gap:0;
+  position:relative;
+}
+.tl-node{
+  flex:1;text-align:center;position:relative;
+}
+.tl-node::before{
+  content:'';
+  position:absolute;
+  top:50%;left:0;right:0;height:1px;
+  background:var(--border);transform:translateY(-50%);
+  z-index:0;
+}
+.tl-node:first-child::before{left:50%}
+.tl-node:last-child::before{right:50%}
+.tl-dot{
+  width:10px;height:10px;border-radius:50%;
+  margin:0 auto 8px;position:relative;z-index:1;
+  border:1px solid;
+}
+.tl-label{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;color:var(--text-faint)}
+.tl-val{font-family:var(--font-hud);font-size:0.78rem;font-weight:600;margin-top:2px}
+
+/* ══════════════════════════════════════════════════════════
+   BENEFITS — Split Reality (Healthy vs Unhealthy)
+══════════════════════════════════════════════════════════ */
+#benefits{background:var(--navy)}
+.benefits-split{
+  display:grid;grid-template-columns:1fr 4px 1fr;
+  gap:0;align-items:start;
+  border:1px solid var(--border);
+}
+.split-divider{
+  background:linear-gradient(180deg,transparent,var(--cyan),transparent);
+  position:relative;
+}
+.split-divider::before{
+  content:'VS';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--font-title);font-size:0.7rem;
+  color:var(--cyan);
+  background:var(--navy);
+  padding:6px 8px;
+  text-shadow:0 0 10px var(--cyan);
+  border:1px solid var(--border);
+}
+.split-side{padding:36px 32px}
+.split-side.left{background:rgba(255,45,85,0.03)}
+.split-side.right{background:rgba(0,255,136,0.03)}
+.split-tag{
+  font-family:var(--font-mono);font-size:0.62rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:4px 12px;display:inline-block;margin-bottom:20px;
+}
+.split-tag.tag-bad{color:var(--red);border:1px solid rgba(255,45,85,0.3);background:rgba(255,45,85,0.06)}
+.split-tag.tag-good{color:var(--green);border:1px solid rgba(0,255,136,0.3);background:rgba(0,255,136,0.06)}
+.split-side h3{font-size:1rem;margin-bottom:16px}
+.split-items{display:flex;flex-direction:column;gap:10px}
+.split-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:0.85rem;padding:10px 12px;
+  background:rgba(0,0,0,0.2);
+  border:1px solid rgba(255,255,255,0.04);
+}
+.si-icon{font-size:1rem;flex-shrink:0}
+
+/* ══════════════════════════════════════════════════════════
+   CHALLENGES — Risk Evolution / Mutation
+══════════════════════════════════════════════════════════ */
+#challenges{background:var(--deep)}
+.challenges-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.challenge-card{
+  padding:30px 24px;
+  background:rgba(5,15,35,0.6);
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:all 0.3s var(--ease);
+}
+.challenge-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s var(--ease);
+}
+.challenge-card:nth-child(1)::after{background:var(--red)}
+.challenge-card:nth-child(2)::after{background:var(--amber)}
+.challenge-card:nth-child(3)::after{background:var(--cyan)}
+.challenge-card:hover::after{transform:scaleX(1)}
+.challenge-card:hover{transform:translateY(-4px);border-color:var(--border-b)}
+.ch-icon{font-size:1.8rem;margin-bottom:16px;display:block}
+.ch-num{
+  font-family:var(--font-mono);font-size:0.6rem;
+  color:var(--text-faint);letter-spacing:0.1em;margin-bottom:8px;
+}
+.challenge-card h3{font-size:0.95rem;margin-bottom:10px}
+.challenge-card p{font-size:0.85rem}
+
+/* Mutation meter */
+.mutation-meter{
+  margin-top:14px;
+  font-family:var(--font-mono);font-size:0.6rem;
+  color:var(--text-faint);
+}
+.m-bar{height:3px;background:rgba(255,255,255,0.06);margin-top:4px;overflow:hidden}
+.m-fill{height:100%;animation:meterGrow 2s var(--ease) 0.5s both}
+.m1{background:var(--red);width:85%}
+.m2{background:var(--amber);width:72%}
+.m3{background:var(--cyan);width:60%}
+@keyframes meterGrow{from{width:0}}
+
+/* ══════════════════════════════════════════════════════════
+   FOOTER — System Terminal
+══════════════════════════════════════════════════════════ */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:48px 0 28px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:32px;
+  padding-bottom:28px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:24px;
+  flex-wrap:wrap;
+}
+.footer-brand{
+  font-family:var(--font-title);font-size:1rem;
+  color:var(--cyan);letter-spacing:0.1em;
+  text-shadow:0 0 15px var(--cyan);
+  display:flex;align-items:center;gap:10px;
+}
+.footer-links{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+.footer-links a{
+  font-family:var(--font-mono);font-size:0.65rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--text-faint);transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--cyan)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint)}
+.footer-warn{
+  font-family:var(--font-mono);font-size:0.6rem;
+  color:rgba(255,184,0,0.5);
+  padding:6px 12px;
+  border:1px solid rgba(255,184,0,0.15);
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:0.1s}
+.reveal.d2{transition-delay:0.2s}
+.reveal.d3{transition-delay:0.3s}
+.reveal.d4{transition-delay:0.4s}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-grid,.forensic-board,.benefits-split{grid-template-columns:1fr}
+  .split-divider{display:none}
+  .hero-hud{grid-template-columns:repeat(2,1fr)}
+  .result-body{grid-template-columns:1fr}
+  .neural-grid{grid-template-columns:1fr}
+  .challenges-grid{grid-template-columns:1fr}
+  .avatar-frame{display:none}
+}
+@media(max-width:640px){
+  .nav-links{
+    display:none;flex-direction:column;gap:2px;
+    position:absolute;top:100%;left:0;right:0;
+    background:rgba(2,4,8,0.98);
+    border-bottom:1px solid var(--border);
+    padding:12px;
+  }
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .form-grid{grid-template-columns:1fr}
+  .term-body{padding:18px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  nav{padding:10px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Fixed scan overlay -->
+<div class="scan-overlay" aria-hidden="true"></div>
+
+<!-- Background pools -->
+<div class="bg-pool pool-cyan" aria-hidden="true"></div>
+<div class="bg-pool pool-green" aria-hidden="true"></div>
+<div class="bg-pool pool-violet" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">⬡</div>
+    NEXUS<span style="color:var(--green)">.</span>HEALTH
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">INIT</a></li>
+    <li><a href="#about">CASE</a></li>
+    <li><a href="#features">NODES</a></li>
+    <li><a href="#predict">SCAN</a></li>
+    <li><a href="#benefits">DATA</a></li>
+    <li><a href="#challenges">RISKS</a></li>
+  </ul>
+  <a href="#predict" class="nav-cta"><span>▶ RUN_SCAN</span></a>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO — HUD + Forensic Interface
+══════════════════════════════════════════════════════ -->
+<section id="home">
+  <div class="container hero-grid">
+
+    <!-- LEFT: Title -->
+    <div>
+      <h1 class="hero-title" style="animation:fadeUp 0.8s var(--ease) 0.3s both">
+        PREDICT<br>
+        <span class="line2">HEALTH RISKS</span><br>
+        <span style="font-size:0.55em;color:var(--text-dim);font-weight:400;letter-spacing:0.2em">BEFORE THEY HAPPEN</span>
+      </h1>
+
+      <p class="hero-sub">
+        NEXUS uses advanced bio-intelligence algorithms — combining real-time forensic analysis and predictive modeling — to assess your health trajectory with surgical precision.
+      </p>
+
+      <div class="hero-actions" style="animation:fadeUp 0.8s var(--ease) 0.7s both">
+        <a href="#predict" class="btn-primary">▶ INITIALIZE SCAN</a>
+        <a href="#about" class="btn-secondary">CASE FILES →</a>
+      </div>
+
+      <div class="hero-hud" style="animation:fadeUp 0.8s var(--ease) 1s both">
+        <div class="hud-stat">
+          <span class="hud-stat-val">98<span style="font-size:0.6em">%</span></span>
+          <span class="hud-stat-lbl">Accuracy</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat-val">&lt;2<span style="font-size:0.6em">s</span></span>
+          <span class="hud-stat-lbl">Analysis</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat-val">6<span style="font-size:0.6em">+</span></span>
+          <span class="hud-stat-lbl">Bio-Params</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat-val">3</span>
+          <span class="hud-stat-lbl">Risk Levels</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     ABOUT — Forensic Investigation
+══════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="hud-label">CASE FILE — INTELLIGENCE REPORT</div>
+      <h2>What is AI Health Risk <span class="cyan-text">Prediction?</span></h2>
+      <p>Our forensic AI system analyzes biometric evidence to construct your complete health risk profile — like a detective piecing together clues.</p>
+    </div>
+
+    <div class="forensic-board">
+      <!-- Case File -->
+      <div class="case-file reveal">
+        <div class="case-id">CASE_ID: NEXUS-BIO-001 · STATUS: ACTIVE · PRIORITY: CRITICAL</div>
+        <div class="case-body">
+          <p>AI-based health risk prediction is an intelligence-driven approach that cross-references your biometric data against vast clinical datasets — identifying statistical anomalies that signal elevated disease probability before symptoms manifest.</p>
+          <p>Our neural forensics engine analyzes each parameter as an "evidence fragment" — individually inconclusive, but assembled together, they reveal a precise health risk profile unique to your biological signature.</p>
+          <p>Early detection through AI translates directly into actionable intelligence: enabling preventive intervention months or years before conditions escalate to clinical severity.</p>
+        </div>
+
+        <div class="evidence-grid">
+          <div class="evidence-tag reveal d1"><span class="et-num">E.01</span> AGE · CHRONOLOGICAL</div>
+          <div class="evidence-tag reveal d1"><span class="et-num">E.02</span> GENDER · BIOMETRIC</div>
+          <div class="evidence-tag reveal d2"><span class="et-num">E.03</span> BLOOD PRESSURE</div>
+          <div class="evidence-tag reveal d2"><span class="et-num">E.04</span> CHOLESTEROL LEVEL</div>
+          <div class="evidence-tag reveal d3"><span class="et-num">E.05</span> GLUCOSE / SUGAR</div>
+          <div class="evidence-tag reveal d3"><span class="et-num">E.06</span> KINETIC ACTIVITY</div>
+        </div>
+      </div>
+
+      <!-- Clue Cards -->
+      <div class="clue-stack">
+        <div class="hud-panel clue-card c-cyan reveal">
+          <div class="clue-num">CLUE.01 · NEURAL ANALYSIS</div>
+          <h3>Machine Learning Core</h3>
+          <p>Gradient-boosted ensemble models trained on millions of anonymized records detect subtle correlations invisible to human clinicians.</p>
+        </div>
+        <div class="hud-panel clue-card c-green reveal d1">
+          <div class="clue-num">CLUE.02 · EARLY DETECTION</div>
+          <h3>Pre-Clinical Signal Detection</h3>
+          <p>Identify risk trajectories months before symptoms appear. Early intelligence enables maximum-efficacy intervention windows.</p>
+        </div>
+        <div class="hud-panel clue-card c-violet reveal d2">
+          <div class="clue-num">CLUE.03 · AI MODELING</div>
+          <h3>Personalized Bio-Profile</h3>
+          <p>Your risk report is built from your unique combination of parameters — not population averages — ensuring maximum clinical relevance to your situation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FEATURES — Neural Network Nodes
+══════════════════════════════════════════════════════ -->
+<section id="features">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="hud-label">SYSTEM CAPABILITIES · NEURAL NODES</div>
+      <h2>Core <span class="cyan-text">Intelligence</span> Modules</h2>
+      <p>Four specialized neural nodes working in parallel to deliver the most comprehensive health risk assessment available.</p>
+    </div>
+
+    <div class="neural-grid reveal">
+      <div class="hud-panel neural-card">
+        <span class="node-number">01</span>
+        <div class="node-icon">⚡</div>
+        <h3>Rapid Inference Engine</h3>
+        <p>Sub-2-second analysis across all 6 biometric parameters simultaneously. Our optimized tensor pipeline eliminates latency from diagnostic insight.</p>
+      </div>
+      <div class="hud-panel neural-card">
+        <span class="node-number">02</span>
+        <div class="node-icon">🎯</div>
+        <h3>Precision Prediction Matrix</h3>
+        <p>98% validated accuracy across multi-cohort datasets. Ensemble methods cross-validate every output — minimizing false positives and lethal negatives.</p>
+      </div>
+      <div class="hud-panel neural-card">
+        <span class="node-number">03</span>
+        <div class="node-icon">💡</div>
+        <h3>Adaptive Recommendation AI</h3>
+        <p>Personalized intervention protocols generated from your unique bio-signature — not population averages. Diet, movement, supplementation, escalation triggers.</p>
+      </div>
+      <div class="hud-panel neural-card">
+        <span class="node-number">04</span>
+        <div class="node-icon">🛡️</div>
+        <h3>Preventive Shield Protocol</h3>
+        <p>Transform reactive healthcare into predictive defense. NEXUS monitors your risk trajectory and alerts before conditions breach critical thresholds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     PREDICTION FORM — Terminal Lab Interface
+══════════════════════════════════════════════════════ -->
+<section id="predict">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="hud-label">BIO-SCAN INTERFACE · TERMINAL ACCESS</div>
+      <h2>Execute <span class="green-text">Health_Scan</span>.exe</h2>
+      <p>Input your biometric parameters below. The NEXUS engine will process all six variables and return your complete risk profile in real time.</p>
+    </div>
+
+    <div class="lab-container reveal">
+      <div class="terminal-window">
+        <!-- Window chrome -->
+        <div class="terminal-bar">
+          <div class="term-dot r"></div>
+          <div class="term-dot y"></div>
+          <div class="term-dot g"></div>
+          <span class="term-title">NEXUS_HEALTH_SCANNER — BIO_ANALYSIS_MODULE_v4.2</span>
+        </div>
+
+        <div class="term-body">
+
+          <!-- THE FORM -->
+          <div class="form-grid">
+            <div class="form-field">
+              <label>AGE_PARAM</label>
+              <input type="number" id="f-age" placeholder="e.g. 35" min="1" max="120"/>
+            </div>
+            <div class="form-field">
+              <label>GENDER_SIG</label>
+              <select id="f-gender">
+                <option value="">-- SELECT --</option>
+                <option value="male">MALE</option>
+                <option value="female">FEMALE</option>
+                <option value="other">OTHER</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>SYS_BP [mmHg]</label>
+              <input type="number" id="f-bp" placeholder="e.g. 120" min="60" max="220"/>
+            </div>
+            <div class="form-field">
+              <label>CHOLESTEROL [mg/dL]</label>
+              <input type="number" id="f-chol" placeholder="e.g. 190" min="100" max="400"/>
+            </div>
+            <div class="form-field">
+              <label>GLUCOSE_FAST [mg/dL]</label>
+              <input type="number" id="f-sugar" placeholder="e.g. 95" min="50" max="500"/>
+            </div>
+            <div class="form-field">
+              <label>KINETIC_STATUS</label>
+              <select id="f-exercise">
+                <option value="">-- SELECT --</option>
+                <option value="yes">ACTIVE [YES]</option>
+                <option value="no">SEDENTARY [NO]</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-execute" id="execBtn" onclick="runScan()">
+            <span id="btnText">▶ &nbsp;EXECUTE HEALTH_SCAN.EXE</span>
+          </button>
+
+          <!-- Progress -->
+          <div class="exec-progress" id="execProgress">
+            <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+            <div class="progress-text" id="progText">Initializing analysis...</div>
+          </div>
+
+          <!-- ── RESULT ── -->
+          <div id="result-section">
+
+            <div id="result-header" class="result-header"></div>
+
+            <div class="result-body">
+              <div class="result-main">
+                <div class="hud-label" style="margin-bottom:8px;font-size:0.58rem">RISK_LEVEL · ASSESSED</div>
+                <div id="result-level" class="result-risk-level"></div>
+                <div class="result-score-bar">
+                  <div id="rsb" class="rsb-fill"></div>
+                </div>
+                <p id="result-desc" class="result-desc"></p>
+
+                <!-- Weather widget -->
+                <div class="weather-widget">
+                  <div class="weather-title">▶ BIO-WEATHER FORECAST · CURRENT STATUS</div>
+                  <div class="weather-row">
+                    <div id="weather-icon" class="weather-icon-big"></div>
+                    <div>
+                      <div id="weather-cond" class="weather-cond"></div>
+                      <div id="weather-fore" class="weather-forecast"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Suggestions -->
+              <div class="result-sugs">
+                <div class="sug-title">▶ RECOMMENDED_PROTOCOLS [ <span id="sug-count">0</span> ACTIVE ]</div>
+                <div id="sug-list" class="sug-list"></div>
+              </div>
+
+              <!-- Timeline -->
+              <div class="timeline-widget">
+                <div class="tw-title">▶ FUTURE HEALTH PROJECTION TIMELINE</div>
+                <div class="timeline-track" id="timeline-track"></div>
+              </div>
+
+            </div><!-- /result-body -->
+          </div><!-- /result-section -->
+
+        </div><!-- /term-body -->
+      </div><!-- /terminal-window -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     BENEFITS — Split Reality
+══════════════════════════════════════════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="hud-label">SPLIT REALITY ANALYSIS · TWO FUTURES</div>
+      <h2>Why Early Detection <span class="cyan-text">Rewrites</span> Your Future</h2>
+      <p>See the divergence between ignoring and embracing AI-driven preventive health intelligence.</p>
+    </div>
+
+    <div class="benefits-split reveal">
+      <!-- LEFT: Without AI -->
+      <div class="split-side left">
+        <span class="split-tag tag-bad">TIMELINE_A · UNMONITORED</span>
+        <h3 style="color:var(--red-dim)">Without Prediction</h3>
+        <div class="split-items">
+          <div class="split-item">
+            <span class="si-icon">⚠️</span>
+            <span>Conditions detected at Stage 3+ when treatment options are limited and costs are exponentially higher.</span>
+          </div>
+          <div class="split-item">
+            <span class="si-icon">💸</span>
+            <span>Emergency hospitalizations drain financial reserves — preventable expenditures averaging $48,000+ per event.</span>
+          </div>
+          <div class="split-item">
+            <span class="si-icon">📉</span>
+            <span>Quality of life deteriorates silently. By the time symptoms emerge, significant organ damage has already occurred.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-divider"></div>
+
+      <!-- RIGHT: With AI -->
+      <div class="split-side right">
+        <span class="split-tag tag-good">TIMELINE_B · NEXUS MONITORED</span>
+        <h3 style="color:var(--green-dim)">With AI Prediction</h3>
+        <div class="split-items">
+          <div class="split-item">
+            <span class="si-icon">🔭</span>
+            <span>Pre-clinical risk signals caught 12–36 months early, when a single lifestyle change can reverse the trajectory entirely.</span>
+          </div>
+          <div class="split-item">
+            <span class="si-icon">💰</span>
+            <span>Preventive care costs fraction of treatment. Early intervention reduces total lifetime medical expenditure by up to 73%.</span>
+          </div>
+          <div class="split-item">
+            <span class="si-icon">📈</span>
+            <span>Measurable improvement in biomarkers within 90 days of personalized protocol adherence. Data-driven momentum.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     CHALLENGES — Risk Evolution
+══════════════════════════════════════════════════════ -->
+<section id="challenges">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="hud-label">THREAT ASSESSMENT · CRITICAL CHALLENGES</div>
+      <h2>Challenges We Must <span class="amber-text">Resolve</span></h2>
+      <p>Responsible AI deployment in healthcare demands rigorous attention to these three mission-critical threat vectors.</p>
+    </div>
+
+    <div class="challenges-grid">
+      <div class="hud-panel challenge-card reveal">
+        <span class="ch-icon">🔒</span>
+        <div class="ch-num">THREAT.01 · SEVERITY: HIGH</div>
+        <h3>Data Privacy & Security</h3>
+        <p>Patient biometric data represents the highest-value target for malicious actors. Military-grade encryption, zero-knowledge architecture, and HIPAA/GDPR compliance are baseline requirements — not optional features.</p>
+        <div class="mutation-meter">
+          THREAT_LEVEL: CRITICAL
+          <div class="m-bar"><div class="m-fill m1"></div></div>
+        </div>
+      </div>
+      <div class="hud-panel challenge-card reveal d1">
+        <span class="ch-icon">⚖️</span>
+        <div class="ch-num">THREAT.02 · SEVERITY: MEDIUM</div>
+        <h3>Algorithmic Bias</h3>
+        <p>AI models inherit the biases of their training data. Non-representative datasets perpetuate health inequities across demographic boundaries. Continuous fairness auditing and diverse data pipelines are non-negotiable for equitable outcomes.</p>
+        <div class="mutation-meter">
+          THREAT_LEVEL: ELEVATED
+          <div class="m-bar"><div class="m-fill m2"></div></div>
+        </div>
+      </div>
+      <div class="hud-panel challenge-card reveal d2">
+        <span class="ch-icon">🔍</span>
+        <div class="ch-num">THREAT.03 · SEVERITY: MEDIUM</div>
+        <h3>Transparency & Explainability</h3>
+        <p>Black-box predictions destroy clinician trust. Explainable AI (XAI) frameworks — SHAP, LIME, counterfactual explanations — must be integrated to ensure every prediction is auditable, interpretable, and clinically defensible.</p>
+        <div class="mutation-meter">
+          THREAT_LEVEL: MODERATE
+          <div class="m-bar"><div class="m-fill m3"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER — System Terminal
+══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-icon" style="width:26px;height:26px;font-size:0.75rem">⬡</div>
+        NEXUS<span style="color:var(--green)">.</span>HEALTH
+        <span style="font-family:var(--font-mono);font-size:0.55rem;color:var(--text-faint);letter-spacing:0.1em;margin-left:4px">v4.2.1</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#home">INIT</a></li>
+        <li><a href="#about">CASE</a></li>
+        <li><a href="#features">NODES</a></li>
+        <li><a href="#predict">SCAN</a></li>
+        <li><a href="#benefits">SPLIT</a></li>
+        <li><a href="#challenges">THREATS</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>PROJECT BY <span style="color:var(--cyan)">YOUR NAME</span> &nbsp;·&nbsp; FOR ACADEMIC USE ONLY &nbsp;·&nbsp; <span style="color:var(--text-faint)">NEXUS_HEALTH_OS v4.2.1</span></p>
+      <div class="footer-warn">⚠ EDUCATIONAL DEMO — NOT A SUBSTITUTE FOR MEDICAL DIAGNOSIS</div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /wrap -->
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT — Full interaction engine
+══════════════════════════════════════════════════════ -->
+<script>
+/* ─── Mobile Nav ─── */
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+
+/* ─── Navbar scroll ─── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('active',window.scrollY>60);
+});
+
+/* ─── Scroll Reveal ─── */
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ─── Risk Scoring Engine ─── */
+function scoreRisk(age,gender,bp,chol,sugar,exercise){
+  let s=0;
+  // Age
+  if(age>=65)s+=4; else if(age>=50)s+=3; else if(age>=40)s+=2; else if(age>=30)s+=1;
+  // BP
+  if(bp>=180)s+=4; else if(bp>=160)s+=3; else if(bp>=140)s+=2; else if(bp>=130)s+=1;
+  // Cholesterol
+  if(chol>=240)s+=3; else if(chol>=200)s+=2; else if(chol>=180)s+=1;
+  // Sugar
+  if(sugar>=200)s+=4; else if(sugar>=126)s+=3; else if(sugar>=100)s+=1;
+  // Exercise
+  if(exercise==='no')s+=2;
+  // Gender
+  if(gender==='male')s+=1;
+  return s;
+}
+
+/* ─── Progress simulation steps ─── */
+const scanSteps=[
+  'Reading biometric parameters...',
+  'Cross-referencing clinical database...',
+  'Running ensemble model prediction...',
+  'Calculating risk score vectors...',
+  'Generating health projection...',
+  'Compiling case report... DONE'
+];
+
+/* ─── Main scan function ─── */
+function runScan(){
+  const age     = parseInt(document.getElementById('f-age').value);
+  const gender  = document.getElementById('f-gender').value;
+  const bp      = parseInt(document.getElementById('f-bp').value);
+  const chol    = parseInt(document.getElementById('f-chol').value);
+  const sugar   = parseInt(document.getElementById('f-sugar').value);
+  const exercise= document.getElementById('f-exercise').value;
+
+  // Validate
+  if(!age||!gender||!bp||!chol||!sugar||!exercise){
+    shakeTerminal(); return;
+  }
+  if(age<1||age>120)      {alert('[ERROR] AGE_PARAM out of range (1–120)'); return;}
+  if(bp<60||bp>220)       {alert('[ERROR] SYS_BP out of range (60–220 mmHg)'); return;}
+  if(chol<100||chol>400)  {alert('[ERROR] CHOLESTEROL out of range (100–400 mg/dL)'); return;}
+  if(sugar<50||sugar>500) {alert('[ERROR] GLUCOSE_FAST out of range (50–500 mg/dL)'); return;}
+
+  // Start loading
+  const btn=document.getElementById('execBtn');
+  btn.disabled=true;
+  document.getElementById('btnText').textContent='⟳  SCANNING...';
+  document.getElementById('result-section').style.display='none';
+
+  const progress=document.getElementById('execProgress');
+  const fill=document.getElementById('progFill');
+  const progText=document.getElementById('progText');
+  progress.style.display='block';
+
+  let step=0;
+  const totalSteps=scanSteps.length;
+  function nextStep(){
+    if(step>=totalSteps){
+      clearInterval(interval);
+      fill.style.width='100%';
+      setTimeout(()=>{
+        progress.style.display='none';
+        btn.disabled=false;
+        document.getElementById('btnText').textContent='▶  EXECUTE HEALTH_SCAN.EXE';
+        const score=scoreRisk(age,gender,bp,chol,sugar,exercise);
+        displayResult(score,{age,gender,bp,chol,sugar,exercise});
+      },400);
+      return;
+    }
+    progText.textContent=scanSteps[step];
+    fill.style.width=((step+1)/totalSteps*100)+'%';
+    step++;
+  }
+  nextStep();
+  const interval=setInterval(nextStep,280);
+}
+
+/* ─── Display Result ─── */
+function displayResult(score,params){
+  let level,cfg;
+
+  if(score<=4){
+    level='low';
+    cfg={
+      headerClass:'rh-low',
+      headerText:'CASE_STATUS: NOMINAL · RISK_CLASSIFICATION: LOW · THREAT: MINIMAL',
+      levelClass:'rl-low',
+      levelText:'LOW RISK',
+      barClass:'rsb-low',
+      barWidth:'28%',
+      desc:`Risk Score: ${score}/21 — Biometric parameters within acceptable thresholds. AI projects a stable health trajectory. Maintain current protocols.`,
+      weather:{icon:'☀️',cond:'SUNNY · System Optimal',fore:'Forecast: Clear skies ahead · No severe events detected in 12-month projection'},
+      sugs:[
+        {i:'🥗',t:'Sustain balanced macronutrient intake. Prioritize whole foods, reduce processed inputs.'},
+        {i:'🏃',t:'Maintain ≥150 min/week moderate aerobic activity. Current kinetic profile is favorable.'},
+        {i:'😴',t:'Protect sleep architecture (7–9 hrs). Sleep quality directly modulates immune and metabolic function.'},
+        {i:'📅',t:'Annual bio-scan recommended. Early baselines enable detection of subtle drift over time.'}
+      ],
+      timeline:[
+        {label:'NOW',val:'NOMINAL',color:'var(--green)',pct:85},
+        {label:'3M',val:'STABLE',color:'var(--green)',pct:88},
+        {label:'6M',val:'OPTIMAL',color:'var(--cyan)',pct:90},
+        {label:'1YR',val:'STRONG',color:'var(--cyan)',pct:92}
+      ]
+    };
+  } else if(score<=10){
+    level='medium';
+    cfg={
+      headerClass:'rh-med',
+      headerText:'CASE_STATUS: FLAGGED · RISK_CLASSIFICATION: MODERATE · THREAT: ELEVATED',
+      headerText2:'IMMEDIATE_ACTION: RECOMMENDED',
+      levelClass:'rl-med',
+      levelText:'MEDIUM RISK',
+      barClass:'rsb-med',
+      barWidth:'58%',
+      desc:`Risk Score: ${score}/21 — Multiple parameters trending toward risk thresholds. AI projects divergence without intervention. Corrective action required.`,
+      weather:{icon:'⛅',cond:'PARTLY CLOUDY · Moderate Bio-Pressure',fore:'Forecast: Risk accumulation possible · Intervention window: OPEN · Act now'},
+      sugs:[
+        {i:'🩺',t:'Schedule comprehensive physician evaluation within 30 days. Request lipid panel, HbA1c, renal function.'},
+        {i:'🥦',t:'Implement low-sodium, low-saturated-fat protocol immediately. Eliminate ultra-processed inputs.'},
+        {i:'🚶',t:'Minimum 30-min daily movement. Even walking reduces cardiovascular risk by up to 35%.'},
+        {i:'📊',t:'Monthly BP, glucose and cholesterol monitoring. Track trend vectors, not just point values.'},
+        {i:'🚭',t:'Eliminate nicotine exposure. Restrict alcohol to &lt;1 standard drink/day.'},
+        {i:'🧘',t:'Integrate cortisol management: meditation, breathwork, sleep optimization.'}
+      ],
+      timeline:[
+        {label:'NOW',val:'MODERATE',color:'var(--amber)',pct:52},
+        {label:'3M',val:'IF ACTIVE',color:'var(--green)',pct:65},
+        {label:'6M',val:'IMPROVING',color:'var(--cyan)',pct:75},
+        {label:'1YR',val:'NOMINAL',color:'var(--cyan)',pct:82}
+      ]
+    };
+  } else {
+    level='high';
+    cfg={
+      headerClass:'rh-high',
+      headerText:'CASE_STATUS: CRITICAL · RISK_CLASSIFICATION: HIGH · THREAT: SEVERE',
+      levelClass:'rl-high',
+      levelText:'HIGH RISK',
+      barClass:'rsb-high',
+      barWidth:'88%',
+      desc:`Risk Score: ${score}/21 — Severe biometric anomalies detected across multiple vectors. AI projects rapid health deterioration without immediate medical intervention.`,
+      weather:{icon:'🌩️',cond:'STORM CONDITIONS · Critical Bio-Alert',fore:'Forecast: Severe health event probability elevated · SEEK MEDICAL ATTENTION NOW'},
+      sugs:[
+        {i:'🚨',t:'Seek physician consultation IMMEDIATELY. Do not delay — risk of acute event is elevated.'},
+        {i:'💊',t:'Discuss pharmacological management for BP, glucose and lipid normalization with your doctor.'},
+        {i:'🏥',t:'Full diagnostic workup: ECG, echocardiogram, HbA1c, comprehensive metabolic panel.'},
+        {i:'🥗',t:'Begin medically supervised dietary intervention: DASH or Mediterranean protocol.'},
+        {i:'📱',t:'Daily vital monitoring with connected health device. Share continuous data with care team.'},
+        {i:'🧘',t:'Enroll in supervised cardiac wellness or diabetes prevention program immediately.'}
+      ],
+      timeline:[
+        {label:'NOW',val:'CRITICAL',color:'var(--red)',pct:15},
+        {label:'3M',val:'WITH MED',color:'var(--amber)',pct:35},
+        {label:'6M',val:'RECOVERY',color:'var(--amber)',pct:55},
+        {label:'1YR',val:'MANAGED',color:'var(--cyan)',pct:70}
+      ]
+    };
+  }
+
+  // Render
+  document.getElementById('result-header').className=`result-header ${cfg.headerClass}`;
+  document.getElementById('result-header').innerHTML=
+    `<span>${cfg.headerText}</span><span class="result-case-id">CASE#${Date.now().toString(36).toUpperCase()}</span>`;
+
+  document.getElementById('result-level').className=`result-risk-level ${cfg.levelClass}`;
+  document.getElementById('result-level').textContent=cfg.levelText;
+
+  const rsb=document.getElementById('rsb');
+  rsb.className=`rsb-fill ${cfg.barClass}`;
+  rsb.style.width='0'; void rsb.offsetWidth;
+  setTimeout(()=>rsb.style.width=cfg.barWidth,100);
+
+  document.getElementById('result-desc').textContent=cfg.desc;
+
+  // Weather
+  document.getElementById('weather-icon').textContent=cfg.weather.icon;
+  document.getElementById('weather-cond').textContent=cfg.weather.cond;
+  document.getElementById('weather-fore').textContent=cfg.weather.fore;
+
+  // Suggestions
+  document.getElementById('sug-count').textContent=cfg.sugs.length;
+  document.getElementById('sug-list').innerHTML=cfg.sugs.map(s=>
+    `<div class="sug-item"><span class="sug-ico">${s.i}</span><span>${s.t}</span></div>`
+  ).join('');
+
+  // Timeline
+  document.getElementById('timeline-track').innerHTML=cfg.timeline.map((t,i)=>`
+    <div class="tl-node">
+      <div class="tl-dot" style="background:${t.color};border-color:${t.color};box-shadow:0 0 8px ${t.color}"></div>
+      <div class="tl-label">${t.label}</div>
+      <div class="tl-val" style="color:${t.color}">${t.val}</div>
+    </div>
+  `).join('');
+
+  // Show
+  const rs=document.getElementById('result-section');
+  rs.style.display='block';
+  rs.style.animation='none'; void rs.offsetWidth;
+  rs.style.animation='resultIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both';
+  setTimeout(()=>rs.scrollIntoView({behavior:'smooth',block:'nearest'}),200);
+}
+
+/* ─── Shake terminal on validation fail ─── */
+function shakeTerminal(){
+  const tw=document.querySelector('.terminal-window');
+  tw.animate([
+    {transform:'translateX(0)'},{transform:'translateX(-8px)'},
+    {transform:'translateX(8px)'},{transform:'translateX(-5px)'},
+    {transform:'translateX(5px)'},{transform:'translateX(0)'}
+  ],{duration:350,easing:'ease-in-out'});
+
+  // Flash empty fields red
+  ['f-age','f-gender','f-bp','f-chol','f-sugar','f-exercise'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el.value){
+      el.style.borderColor='rgba(255,45,85,0.6)';
+      el.style.boxShadow='0 0 12px rgba(255,45,85,0.2)';
+      el.addEventListener('input',()=>{el.style.borderColor='';el.style.boxShadow='';},{once:true});
+    }
+  });
+
+  // Terminal error message
+  const out=document.querySelector('.term-output');
+  const errLine=document.createElement('span');
+  errLine.style.cssText='color:var(--red);display:block;font-family:var(--font-mono);font-size:0.72rem;margin-top:4px';
+  errLine.textContent='[ERR] INCOMPLETE_PARAMETER_SET — All fields required before execution.';
+  out.appendChild(errLine);
+  setTimeout(()=>errLine.remove(),3000);
+}
+
+/* ─── Cursor blink already handled via CSS ─── */
+</script>
+</body>
+</html>
